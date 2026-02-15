@@ -474,8 +474,7 @@ function showCart() {
   let allCartData = JSON.parse(localStorage.getItem("cart-product")) || {};
 
 let cartData = allCartData[currentUser] || [];
- console.log(cartData)
-   // 🔒 ensure array
+
    if (cartData.length === 0) {
       carts.innerHTML = "<h3>Your cart is empty</h3>";
       return;
@@ -596,17 +595,6 @@ let cartData = allCartData[currentUser] || [];
 
 function addProduct(product) {
 
-   // let productAdd = {
-   //    title: product.title,
-   //    image: product.thumbnail,
-   //    price: product.price,
-   //    qty: 1
-   // };
-
-   // cart.push(productAdd);
-
-   // localStorage.setItem("cart-product", JSON.stringify(cart));
-
    if(isLoggedIn()){
 
      let currentUser =  sessionStorage.getItem("currentUser");
@@ -662,7 +650,7 @@ function isLoggedIn() {
    return !!sessionStorage.getItem("isLoggedIn"); // "true"
 }
 
-// function configure(){
-//    // !localStorage.getItem("user-list") && localStorage.setItem("user-list",JSON.stringify([]));
-//    !localStorage.getItem("users-cart") && localStorage.setItem("cart-product",JSON.stringify({}));
-// }
+function configure(){
+   // !localStorage.getItem("user-list") && localStorage.setItem("user-list",JSON.stringify([]));
+   !localStorage.getItem("cart-product") && localStorage.setItem("cart-product",JSON.stringify({}));
+}
